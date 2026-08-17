@@ -1,0 +1,341 @@
+Staff productivity app preview · HTML
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flowbase — App Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161A23;
+    --bg:#F4F5F8;
+    --card:#FFFFFF;
+    --border:#E3E5EB;
+    --text:#1C2030;
+    --text-muted:#6B7080;
+    --indigo:#4F46E5;
+    --indigo-soft:#EEEDFC;
+    --green:#1F9254;
+    --green-soft:#E6F5EC;
+    --amber:#C88A2E;
+    --amber-soft:#FBF1E1;
+    --red:#C2402C;
+    --red-soft:#FBEAE6;
+    --blue:#2B6CB0;
+    --blue-soft:#E7F0FA;
+    --radius:10px;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:var(--font-body); background:var(--bg); color:var(--text); display:flex; min-height:100vh; font-size:13.5px; }
+
+  .sidebar{ width:210px; background:var(--ink); color:#fff; display:flex; flex-direction:column; padding:22px 12px; flex-shrink:0; }
+  .brand{ font-family:var(--font-display); font-size:19px; font-weight:700; padding:0 10px 22px 10px; display:flex; align-items:center; gap:8px; }
+  .brand .mark{ width:9px; height:9px; background:var(--indigo); border-radius:3px; display:inline-block; }
+  .nav-item{ display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:8px; color:#C6CBD6; font-size:13px; font-weight:500; cursor:pointer; margin-bottom:2px; }
+  .nav-item:hover{ background:rgba(255,255,255,0.06); color:#fff; }
+  .nav-item.active{ background:var(--indigo); color:#fff; }
+  .nav-icon{ width:15px; text-align:center; font-size:13px; opacity:0.9; }
+  .sidebar-footer{ margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08); font-size:11px; color:#8890A0; }
+
+  .main{ flex:1; display:flex; flex-direction:column; min-width:0; }
+  .topbar{ height:58px; background:var(--card); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 26px; flex-shrink:0; }
+  .topbar h1{ font-family:var(--font-display); font-size:18px; font-weight:600; }
+  .topbar .sub{ font-size:11.5px; color:var(--text-muted); margin-top:1px; }
+  .role-switch{ display:flex; align-items:center; gap:8px; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:4px; }
+  .role-btn{ padding:6px 12px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; color:var(--text-muted); }
+  .role-btn.active{ background:var(--indigo); color:#fff; }
+  .content{ padding:26px; overflow-y:auto; }
+
+  .kpi-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px; }
+  .kpi-card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px; }
+  .kpi-card .label{ font-size:11.5px; color:var(--text-muted); font-weight:500; margin-bottom:6px; }
+  .kpi-card .value{ font-family:var(--font-mono); font-size:24px; font-weight:500; }
+  .kpi-card .delta{ font-size:11.5px; margin-top:5px; }
+  .delta.up{ color:var(--green); } .delta.warn{ color:var(--amber); } .delta.down{ color:var(--red); }
+
+  .panel-row{ display:grid; grid-template-columns:1.3fr 1fr; gap:14px; }
+  .panel{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:14px; }
+  .panel h3{ font-family:var(--font-display); font-size:14px; font-weight:600; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }
+  .panel h3 .hint{ font-size:11px; font-weight:400; color:var(--text-muted); font-family:var(--font-body); }
+
+  .row-item{ display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); }
+  .row-item:last-child{ border-bottom:none; }
+  .row-item .avatar{ width:30px; height:30px; border-radius:50%; background:var(--indigo-soft); color:var(--indigo); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:11px; flex-shrink:0; }
+  .row-item .info{ flex:1; min-width:0; }
+  .row-item .name{ font-weight:600; font-size:12.5px; }
+  .row-item .meta{ font-size:11px; color:var(--text-muted); margin-top:1px; }
+  .tag{ font-size:10px; font-weight:600; padding:3px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:0.3px; white-space:nowrap; }
+  .tag.risk{ background:var(--red-soft); color:var(--red); } .tag.soon{ background:var(--amber-soft); color:var(--amber); }
+  .tag.ok{ background:var(--green-soft); color:var(--green); } .tag.info{ background:var(--blue-soft); color:var(--blue); }
+  .btn{ border:none; padding:6px 12px; border-radius:6px; font-size:11.5px; font-weight:600; cursor:pointer; font-family:var(--font-body); }
+  .btn.approve{ background:var(--green); color:#fff; } .btn.reject{ background:var(--red-soft); color:var(--red); }
+
+  .kanban{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .kcol{ background:var(--bg); border-radius:10px; padding:10px; min-height:120px; }
+  .kcol h4{ font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted); margin-bottom:10px; padding:0 4px; }
+  .kcard{ background:var(--card); border:1px solid var(--border); border-radius:8px; padding:11px; margin-bottom:9px; cursor:grab; }
+  .kcard.dragging{ opacity:0.4; }
+  .kcard .kname{ font-weight:600; font-size:12.5px; margin-bottom:5px; }
+  .kcard .kmeta{ font-size:10.5px; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center; }
+  .kcol.dragover{ outline:2px dashed var(--indigo); outline-offset:-4px; }
+
+  table{ width:100%; border-collapse:collapse; }
+  th{ text-align:left; font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.3px; color:var(--text-muted); padding:0 10px 9px 10px; border-bottom:1px solid var(--border); }
+  td{ padding:11px 10px; border-bottom:1px solid var(--border); font-size:12.5px; vertical-align:middle; }
+  td.mono{ font-family:var(--font-mono); font-size:12px; }
+  tr:last-child td{ border-bottom:none; }
+
+  .bar-track{ background:var(--border); border-radius:6px; height:7px; width:100%; overflow:hidden; }
+  .bar-fill{ background:var(--indigo); height:100%; border-radius:6px; }
+
+  .view{ display:none; } .view.active{ display:block; }
+  .note{ background:var(--indigo-soft); border:1px solid #D6D3F7; border-radius:8px; padding:12px 14px; font-size:12px; color:#3730A3; margin-bottom:16px; }
+  .timer-box{ display:flex; align-items:center; gap:10px; }
+  .timer-display{ font-family:var(--font-mono); font-size:15px; background:var(--bg); padding:6px 12px; border-radius:6px; border:1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="brand"><span class="mark"></span>Flowbase</div>
+  <div class="nav-item active" data-view="dashboard"><span class="nav-icon">◆</span>Dashboard</div>
+  <div class="nav-item" data-view="tasks"><span class="nav-icon">◇</span>Projects & Tasks</div>
+  <div class="nav-item" data-view="time"><span class="nav-icon">◐</span>Time Tracking</div>
+  <div class="nav-item" data-view="team"><span class="nav-icon">◉</span>Team Productivity</div>
+  <div class="nav-item" data-view="notifications"><span class="nav-icon">◈</span>Notifications</div>
+  <div class="nav-item" data-view="admin"><span class="nav-icon">●</span>Admin</div>
+  <div class="sidebar-footer">Prototype — sample data only, resets on refresh.</div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <div>
+      <h1 id="topbar-title">Dashboard</h1>
+      <div class="sub" id="topbar-sub">Logged in as <span id="role-label">Staff — Jordan Ellis</span></div>
+    </div>
+    <div class="role-switch">
+      <div class="role-btn active" data-role="staff">Staff</div>
+      <div class="role-btn" data-role="manager">Manager</div>
+      <div class="role-btn" data-role="admin">Admin</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="view active" id="view-dashboard">
+      <div class="note" id="dash-note">You're viewing your own productivity numbers — this is exactly what your manager sees too. Nothing here is hidden from you.</div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="label">Tasks Completed (this week)</div><div class="value">11 / 14</div><div class="delta up">On-time rate 82%</div></div>
+        <div class="kpi-card"><div class="label">Avg. Time to Complete</div><div class="value">3.2h</div><div class="delta ok">vs. 3.5h est.</div></div>
+        <div class="kpi-card"><div class="label">Overdue Tasks</div><div class="value">1</div><div class="delta warn">Due 2 days ago</div></div>
+        <div class="kpi-card"><div class="label">Hours Logged (this week)</div><div class="value">31.5h</div><div class="delta up">+4h vs last week</div></div>
+      </div>
+
+      <div class="panel-row">
+        <div class="panel">
+          <h3>My Tasks Due Soon</h3>
+          <div class="row-item"><div class="info"><div class="name">Finalize Q3 client renewal report</div><div class="meta">Project: Ops Cleanup — Due tomorrow</div></div><span class="tag soon">Due Soon</span></div>
+          <div class="row-item"><div class="info"><div class="name">Update carrier contact sheet</div><div class="meta">Project: Ops Cleanup — Due today</div></div><span class="tag soon">Due Today</span></div>
+          <div class="row-item"><div class="info"><div class="name">Submit expense report</div><div class="meta">Project: Admin — Overdue</div></div><span class="tag risk">Overdue</span></div>
+        </div>
+        <div class="panel">
+          <h3>How I'm Measured</h3>
+          <div class="row-item"><div class="info"><div class="name">On-time completion rate</div><div class="meta">Tasks done by due date ÷ total tasks</div></div></div>
+          <div class="row-item"><div class="info"><div class="name">Hours logged vs. estimate</div><div class="meta">Actual time vs. task estimate</div></div></div>
+          <div class="row-item"><div class="info"><div class="name">Weekly completion trend</div><div class="meta">Compared to your own prior weeks, not others</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="view" id="view-tasks">
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>Ops Cleanup <span class="hint">6 of 9 tasks complete</span></h3>
+        <div class="bar-track"><div class="bar-fill" style="width:67%;"></div></div>
+      </div>
+      <div class="kanban">
+        <div class="kcol" data-status="todo"><h4>To Do</h4>
+          <div class="kcard" draggable="true"><div class="kname">Draft new client onboarding checklist</div><div class="kmeta"><span>Priya N.</span><span>Est. 2h</span></div></div>
+        </div>
+        <div class="kcol" data-status="progress"><h4>In Progress</h4>
+          <div class="kcard" draggable="true"><div class="kname">Finalize Q3 client renewal report</div><div class="kmeta"><span>Jordan E.</span><span>Est. 3h</span></div></div>
+          <div class="kcard" draggable="true"><div class="kname">Update carrier contact sheet</div><div class="kmeta"><span>Jordan E.</span><span>Est. 1h</span></div></div>
+        </div>
+        <div class="kcol" data-status="review"><h4>In Review</h4>
+          <div class="kcard" draggable="true"><div class="kname">Revise commission tracker template</div><div class="kmeta"><span>Sara K.</span><span>4 days here</span></div></div>
+        </div>
+        <div class="kcol" data-status="done"><h4>Done</h4>
+          <div class="kcard" draggable="true"><div class="kname">Migrate client files to new folder structure</div><div class="kmeta"><span>Sara K.</span><span>Completed</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIME -->
+    <div class="view" id="view-time">
+      <div class="panel">
+        <h3>Active Timer</h3>
+        <div class="timer-box">
+          <div class="timer-display" id="timer-display">00:00:00</div>
+          <button class="btn approve" id="timer-toggle">Start</button>
+          <span style="font-size:12px; color:var(--text-muted);">on "Finalize Q3 client renewal report"</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>This Week's Log</h3>
+        <table>
+          <thead><tr><th>Task</th><th>Date</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>Update carrier contact sheet</td><td class="mono">Aug 17</td><td class="mono">1.1h</td></tr>
+            <tr><td>Draft onboarding checklist</td><td class="mono">Aug 16</td><td class="mono">2.3h</td></tr>
+            <tr><td>Client calls — general</td><td class="mono">Aug 15</td><td class="mono">3.0h</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TEAM (manager/admin view) -->
+    <div class="view" id="view-team">
+      <div class="note">This view is only visible to Managers and Admins — staff see their own numbers only, not this comparison.</div>
+      <div class="panel">
+        <h3>Workload & Bottlenecks</h3>
+        <table>
+          <thead><tr><th>Staff</th><th>In Progress</th><th>Overdue</th><th>On-Time Rate</th><th>Hrs This Wk</th></tr></thead>
+          <tbody>
+            <tr><td>Jordan Ellis</td><td class="mono">3</td><td class="mono">1</td><td class="mono">82%</td><td class="mono">31.5h</td></tr>
+            <tr><td>Priya Nair</td><td class="mono">2</td><td class="mono">0</td><td class="mono">94%</td><td class="mono">36.0h</td></tr>
+            <tr><td>Sara Kim</td><td class="mono">5</td><td class="mono">2</td><td class="mono">61%</td><td class="mono">29.0h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Flagged</h3>
+        <div class="row-item"><div class="info"><div class="name">Sara Kim — task stuck in review 4 days</div></div><span class="tag risk">Bottleneck</span></div>
+        <div class="row-item"><div class="info"><div class="name">Sara Kim — 5 tasks in progress at once</div></div><span class="tag soon">Overloaded</span></div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="view" id="view-notifications">
+      <div class="panel">
+        <div class="row-item"><div class="avatar">SK</div><div class="info"><div class="name">Sara Kim commented on "Update carrier contact sheet"</div><div class="meta">2 hours ago</div></div></div>
+        <div class="row-item"><div class="avatar">!</div><div class="info"><div class="name">Task overdue: "Submit expense report"</div><div class="meta">1 day ago</div></div></div>
+        <div class="row-item"><div class="avatar">PN</div><div class="info"><div class="name">Priya Nair assigned you a new task</div><div class="meta">1 day ago</div></div></div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="view" id="view-admin">
+      <div class="panel">
+        <h3>Pending Approvals</h3>
+        <div class="row-item"><div class="avatar">TR</div><div class="info"><div class="name">Tom Riley</div><div class="meta">tom.riley@agency.com — requested access 3 hrs ago</div></div><button class="btn approve">Approve</button>&nbsp;<button class="btn reject">Reject</button></div>
+        <div class="row-item"><div class="avatar">KM</div><div class="info"><div class="name">Kavya Menon</div><div class="meta">kavya.m@agency.com — requested access 1 day ago</div></div><button class="btn approve">Approve</button>&nbsp;<button class="btn reject">Reject</button></div>
+      </div>
+      <div class="panel">
+        <h3>Staff Directory</h3>
+        <table>
+          <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Jordan Ellis</td><td>Staff</td><td><span class="tag ok">Active</span></td></tr>
+            <tr><td>Priya Nair</td><td>Manager</td><td><span class="tag ok">Active</span></td></tr>
+            <tr><td>Sara Kim</td><td>Staff</td><td><span class="tag ok">Active</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const titles = {
+    dashboard: ["Dashboard","Logged in as"],
+    tasks: ["Projects & Tasks","Kanban and list views, drag cards between columns"],
+    time: ["Time Tracking","Start a timer or log time manually"],
+    team: ["Team Productivity","Manager/Admin only"],
+    notifications: ["Notifications","Recent activity"],
+    admin: ["Admin","Pending approvals and staff directory"]
+  };
+  const roleLabels = { staff:"Staff — Jordan Ellis", manager:"Manager — Priya Nair", admin:"Admin — You" };
+  const staffOnlyHide = ['team','admin'];
+
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+      item.classList.add('active');
+      const view = item.dataset.view;
+      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+      document.getElementById('view-'+view).classList.add('active');
+      document.getElementById('topbar-title').textContent = titles[view][0];
+      const currentRole = document.querySelector('.role-btn.active').dataset.role;
+      document.getElementById('topbar-sub').innerHTML = view==='dashboard' ? 'Logged in as <span id="role-label">'+roleLabels[currentRole]+'</span>' : titles[view][1];
+    });
+  });
+
+  document.querySelectorAll('.role-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const role = btn.dataset.role;
+      document.querySelectorAll('.nav-item').forEach(n=>{
+        if(staffOnlyHide.includes(n.dataset.view)){
+          n.style.display = (role==='staff') ? 'none' : 'flex';
+        }
+      });
+      const activeView = document.querySelector('.nav-item.active').dataset.view;
+      if(activeView==='dashboard'){
+        document.getElementById('topbar-sub').innerHTML = 'Logged in as <span id="role-label">'+roleLabels[role]+'</span>';
+      }
+      document.getElementById('dash-note').style.display = (role==='staff') ? 'block' : 'none';
+    });
+  });
+
+  // drag and drop kanban
+  let dragged = null;
+  document.querySelectorAll('.kcard').forEach(card=>{
+    card.addEventListener('dragstart', ()=>{ dragged = card; card.classList.add('dragging'); });
+    card.addEventListener('dragend', ()=>{ card.classList.remove('dragging'); });
+  });
+  document.querySelectorAll('.kcol').forEach(col=>{
+    col.addEventListener('dragover', e=>{ e.preventDefault(); col.classList.add('dragover'); });
+    col.addEventListener('dragleave', ()=>{ col.classList.remove('dragover'); });
+    col.addEventListener('drop', e=>{
+      e.preventDefault();
+      col.classList.remove('dragover');
+      if(dragged) col.appendChild(dragged);
+    });
+  });
+
+  // timer
+  let seconds = 0, running = false, interval = null;
+  const display = document.getElementById('timer-display');
+  const toggleBtn = document.getElementById('timer-toggle');
+  function fmt(s){ const h=String(Math.floor(s/3600)).padStart(2,'0'); const m=String(Math.floor((s%3600)/60)).padStart(2,'0'); const sec=String(s%60).padStart(2,'0'); return h+':'+m+':'+sec; }
+  toggleBtn.addEventListener('click', ()=>{
+    running = !running;
+    toggleBtn.textContent = running ? 'Stop' : 'Start';
+    toggleBtn.className = running ? 'btn reject' : 'btn approve';
+    if(running){ interval = setInterval(()=>{ seconds++; display.textContent = fmt(seconds); }, 1000); }
+    else{ clearInterval(interval); }
+  });
+
+  // admin approve/reject removes row
+  document.querySelectorAll('.btn.approve, .btn.reject').forEach(btn=>{
+    if(btn.id==='timer-toggle') return;
+    btn.addEventListener('click', ()=>{
+      const row = btn.closest('.row-item');
+      if(row) row.remove();
+    });
+  });
+</script>
+
+</body>
+</html>
+
